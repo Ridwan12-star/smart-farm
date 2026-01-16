@@ -4,19 +4,23 @@
     "description": "AI-powered farming advice and weather tracking.",
     "start_url": "/",
     "display": "standalone",
-    "background_color":="#1e3c72",
+    "background_color": "#1e3c72",
     "theme_color": "#00b09b",
     "orientation": "portrait",
     "icons": [
         {
             "src": "logo192.png",
             "type": "image/png",
-            "sizes": "192x192"
+            "sizes": "192x192",
+            "purpose": "any maskable"
         },
         {
             "src": "logo512.png",
             "type": "image/png",
-            "sizes": "512x512"
+            "sizes": "512x512",
+            "purpose": "any maskable"
         }
-    ]
+    ],
+    "scope": "/",
+    "id": "/"
 }

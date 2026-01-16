@@ -4,51 +4,65 @@ import "./LocationSelector.css";
 const LocationSelector = ({ onLocationSelect }) => {
     const [city, setCity] = useState("");
     const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState("");
 
     const handleManualSubmit = (e) => {
         e.preventDefault();
+        setErrorMsg("");
         if (city.trim()) {
             onLocationSelect(city);
         }
     };
 
     const handleGeolocation = () => {
-        if (navigator.geolocation) {
-            setLoading(true);
-            navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                    const { latitude, longitude } = position.coords;
-                    // Reverse geocoding can be done here or just pass lat/lon to weather API
-                    // For simplicity we might just pass coords to the parent or fetch city name
-                    // Here we will mock fetching city name or just pass a special object
-                    // But our fetchWeather supports city name. Let's try to get city name via API or simplified approach
-                    // Actually, OpenWeatherMap weather API supports lat/lon too.
-                    // Let's pass an object { lat, lon } to parent if we want precise location
-                    // BUT fetchWeather currently takes a CITY string.
-                    // Let's do a quick reverse geo lookup or modify fetchWeather later.
-                    // For now, let's assume the parent handles it or we pass a strictly formatted string or object.
-                    // Let's pass the coords and let App.jsx handle it (we might need to update fetchWeather to support coords)
-
-                    // Wait, to keep it simple and compatible with existing fetchWeather which takes 'city',
-                    // we might want to stick to manual input OR update fetchWeather.
-                    // Let's update fetchWeather to accept {lat, lon} later. For now, let's trigger it.
-                    onLocationSelect({ lat: latitude, lon: longitude });
-                    setLoading(false);
-                },
-                (error) => {
-                    console.error("Error getting location:", error);
-                    alert("Could not get your location. Please enter city manually.");
-                    setLoading(false);
-                }
-            );
-        } else {
-            alert("Geolocation is not supported by this browser.");
+        if (!navigator.geolocation) {
+            setErrorMsg("Geolocation is not supported by this browser.");
+            return;
         }
+
+        setLoading(true);
+        setErrorMsg("");
+
+        const options = {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        };
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const { latitude, longitude } = position.coords;
+                onLocationSelect({ lat: latitude, lon: longitude });
+                setLoading(false);
+            },
+            (err) => {
+                console.error("Error getting location:", err);
+                let message = "Could not get your location.";
+                switch (err.code) {
+                    case err.PERMISSION_DENIED:
+                        message = "Location permission denied. Please enable it in settings.";
+                        break;
+                    case err.POSITION_UNAVAILABLE:
+                        message = "Location information is unavailable.";
+                        break;
+                    case err.TIMEOUT:
+                        message = "The request to get user location timed out.";
+                        break;
+                    default:
+                        message = "An unknown error occurred.";
+                        break;
+                }
+                setErrorMsg(message);
+                setLoading(false);
+            },
+            options
+        );
     };
 
     return (
         <div className="location-selector glass-panel">
             <h2>📍 Where is your farm?</h2>
+            {errorMsg && <div className="error-message-inline">{errorMsg}</div>}
             <div className="location-actions">
                 <button
                     className="geo-btn"
