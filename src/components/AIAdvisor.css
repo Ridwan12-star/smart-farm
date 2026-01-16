@@ -1,0 +1,113 @@
+.ai-advisor {
+    padding: 2rem;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    /* Slightly lighter for emphasis */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: left;
+    color: white;
+    margin-top: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border-left: 6px solid white;
+    transition: all 0.3s ease;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-advisor.status-good {
+    border-left-color: #96c93d;
+    background: linear-gradient(90deg, rgba(150, 201, 61, 0.1), rgba(255, 255, 255, 0.1));
+}
+
+.ai-advisor.status-bad {
+    border-left-color: #ff5f6d;
+    background: linear-gradient(90deg, rgba(255, 95, 109, 0.1), rgba(255, 255, 255, 0.1));
+}
+
+.ai-advisor.status-neutral {
+    border-left-color: #ffc371;
+}
+
+.advisor-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1rem;
+}
+
+.header-text {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.robot-icon {
+    font-size: 2.5rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.advisor-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.match-score {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.advice-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-style: italic;
+    opacity: 0.95;
+    margin-bottom: 1.5rem;
+}
+
+.harvest-time {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    width: fit-content;
+}
+
+.time-icon {
+    font-size: 1.1rem;
+}

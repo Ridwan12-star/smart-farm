@@ -1,0 +1,22 @@
+{
+    "name": "Smart Farm AI",
+    "short_name": "SmartFarm",
+    "description": "AI-powered farming advice and weather tracking.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color":="#1e3c72",
+    "theme_color": "#00b09b",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "logo192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "logo512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ]
+}

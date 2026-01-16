@@ -1,0 +1,95 @@
+.weather-dashboard {
+    padding: 2rem;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.current-weather {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.current-weather h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.main-temp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.main-temp img {
+    width: 80px;
+    height: 80px;
+}
+
+.condition {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.forecast-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    /* For scrollbar if needed */
+}
+
+.forecast-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.day-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.forecast-card img {
+    width: 40px;
+    height: 40px;
+}
+
+.day-temp {
+    font-weight: 700;
+}
+
+.rain-prob {
+    font-size: 0.8rem;
+    color: #a0d8ef;
+}
